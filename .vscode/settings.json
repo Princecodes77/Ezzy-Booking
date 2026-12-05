@@ -1,0 +1,6 @@
+{
+    "workbench.browser.openLocalhostLinks": false,
+    "terminal.integrated.shellIntegration.decorationsEnabled": "never",
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "notebook.defaultFormatter": "vscode.typescript-language-features"
+}

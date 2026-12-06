@@ -1,3 +1,10 @@
+import https from 'https';
+
+const BREVO_TRANSACTIONAL_EMAIL_URL = process.env.BREVO_TRANSACTIONAL_EMAIL_URL || 'https://api.brevo.com/v3/smtp/email';
+const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
+
+
+
 
 //parse krne ke liye and mainly email address ko extract krne ke liyee
 const parseEmailAddress = (value = '') => {
@@ -26,7 +33,7 @@ const getSender = () => {
 
 //normaal customization wala function hai..
 const getPlatformSender = (senderName) => {
-    const sender = getSender();
+    const sender = getSender();  
 
     return {
         email: sender.email,
@@ -334,7 +341,7 @@ export const sendBookingNotification = async ({ business, service, booking, type
             to: recipient.email,
             senderName: business.businessName || business.name || 'BookMe',
             replyTo: recipient.type === 'customer'
-                ? { email: business.email, name: business.businessName || business.name || 'Provider' }
+            ? { email: business.email, name: business.businessName || business.name || 'Provider' }
                 : { email: booking.customerEmail, name: booking.customerName || 'Customer' },
             ...message,
         });

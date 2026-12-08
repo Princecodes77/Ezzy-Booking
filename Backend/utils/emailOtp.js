@@ -20,7 +20,10 @@ const createCode = () => {
 export const requestEmailOtp = async (email, purpose) => {
     const normalizedEmail = normalizeEmail(email);
     if( !normalizedEmail || !purpose ) {
-        throw new Error("Email and purpose are required.");
+        return {
+            sent: false,
+            reason: "Email and purpose are required."
+        }
     }
 
     const code = createCode();

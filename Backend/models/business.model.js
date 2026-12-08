@@ -9,7 +9,7 @@ const businessSchema = new mongoose.Schema(
             index: true,
         },
 
-        name: {
+        businessName: {
             type: String,
             required: true,
             trim: true,
@@ -23,7 +23,7 @@ const businessSchema = new mongoose.Schema(
             trim: true,
         },
 
-        description: {
+        businessDescription: {
             type: String,
             default: "",
             trim: true,
@@ -53,7 +53,7 @@ const businessSchema = new mongoose.Schema(
             default: "",
         },
 
-        address: {
+        businessAddress: {
             street: {
                 type: String,
                 default: "",

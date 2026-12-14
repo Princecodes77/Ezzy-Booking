@@ -34,7 +34,7 @@ export const requestEmailOtp = async (email, purpose) => {
     await EmailOtp.deleteMany({ email: normalizedEmail, purpose }); // Remove any existing OTPs for the same email and purpose
     await EmailOtp.create({ email: normalizedEmail, purpose, codeHash, expiresAt });
 
-    await sendOtpNotification(normalizedEmail, code, purpose); // Send the OTP to the user's email
+    await sendOtpNotification({ email: normalizedEmail, code, purpose });
 
     return {
         sent: true,
@@ -43,10 +43,13 @@ export const requestEmailOtp = async (email, purpose) => {
     }
 };
 
-export const verifyEmailOtp = async (email, purpose, code) => {
+export const verifyEmailOtp = async (email, purpose, code, { consume = true } = {}) => {
     const normalizedEmail = normalizeEmail(email);
     if( !normalizedEmail || !purpose || !code ) {
-        throw new Error("Email, purpose, and code are required.");
+        return {
+            verified: false,
+            reason: "Email, purpose, and OTP are required.",
+        };
     }
 
     const otp = await EmailOtp.findOne({
@@ -83,12 +86,14 @@ export const verifyEmailOtp = async (email, purpose, code) => {
         await otp.save();
         return {
             verified: false,
-            reason: "Invalid OTP."
+            reason: "Invalid OTP. Here is the number of attempts left: " + (MAX_ATTEMPTS - otp.attempts),
         };
     }
 
-    otp.consumedAt = new Date();
-    await otp.save();
+    if (consume) {
+        otp.consumedAt = new Date();
+        await otp.save();
+    }
 
     return {
         verified: true,

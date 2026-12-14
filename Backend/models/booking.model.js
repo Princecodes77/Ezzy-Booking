@@ -180,7 +180,7 @@ const bookingSchema = new mongoose.Schema(
 );
 
 // Useful for business calendar queries
-bookingSchema.index({ businessId: 1, startAt: 1 });
+bookingSchema.index({ businessId: 1, startTime: 1 });
 
 // Useful for customer's booking history
 bookingSchema.index({ userId: 1, createdAt: -1 });

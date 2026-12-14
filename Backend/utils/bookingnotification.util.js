@@ -99,13 +99,29 @@ const formatMoney = (amount = 0, currency = 'inr') => {
 
 //date aur time format krna...
 const formatDateTime = (booking, timezone = 'Asia/Kolkata') => {
-    const date = new Date(`${booking.date}T${booking.startTime}:00`);
+    const start = new Date(booking.startTime);
+    const end = booking.endTime ? new Date(booking.endTime) : null;
+
+    if (Number.isNaN(start.getTime())) {
+        return 'Time unavailable';
+    }
+
     const displayDate = new Intl.DateTimeFormat('en-IN', {
         dateStyle: 'full',
+        timeStyle: 'short',
         timeZone: timezone,
-    }).format(date);
+    }).format(start);
 
-    return `${displayDate}, ${booking.startTime}-${booking.endTime}`;
+    if (!end || Number.isNaN(end.getTime())) {
+        return displayDate;
+    }
+
+    const displayEnd = new Intl.DateTimeFormat('en-IN', {
+        timeStyle: 'short',
+        timeZone: timezone,
+    }).format(end);
+
+    return `${displayDate}-${displayEnd}`;
 };
 
 //security wali backcodi ke liye hai yeh...

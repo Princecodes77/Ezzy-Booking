@@ -1,16 +1,20 @@
 import User from "../models/user.model.js";
 import Business from "../models/business.model.js";
 import { requestEmailOtp, verifyEmailOtp } from "../utils/emailOtp.js";
-import slugify from "slugify";
+import slugify from "../utils/slug.util.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 
 
 const createToken = (userId) => {
+    if (!process.env.JWT_SECRET_KEY) {
+        throw new Error("JWT_SECRET_KEY is not configured.");
+    }
+
     return jwt.sign(
         { userId: userId },
         process.env.JWT_SECRET_KEY,
-        { expiresIn: process.env.JWT_EXPIRES_IN }
+        { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
     );
 }
 
@@ -131,7 +135,12 @@ export const verifyRegistrationOtp = async (req, res) => {
             return res.status(400).json({ message: "Email already exists." });
         }
 
-        const otpVerificationResult = await verifyEmailOtp(normalizedEmail, 'registration', emailOtp);
+        const otpVerificationResult = await verifyEmailOtp(
+            normalizedEmail,
+            'registration',
+            emailOtp,
+            { consume: false },
+        );
 
         if (!otpVerificationResult.verified) {
             return res.status(400).json({ message: otpVerificationResult.reason || "Invalid or expired OTP." });
@@ -156,7 +165,7 @@ export const loginUser = async (req, res) => {
 
         const normalizedEmail = email.trim().toLowerCase();
 
-        const user = await User.findOne({ email: normalizedEmail });
+        const user = await User.findOne({ email: normalizedEmail }).select("+password");
         if (!user) {
             return res.status(400).json({ message: "Invalid email or password." });
         }
@@ -207,6 +216,7 @@ export const updateBusinessProfile = async (req, res) => {
         const {
             businessName,
             businessDescription,
+            category,
             timezone,
             businessAddress,
         } = req.body;
@@ -218,9 +228,16 @@ export const updateBusinessProfile = async (req, res) => {
             return res.status(400).json({ message: "Business name must not be empty." });
         }
 
+        if (
+            category !== undefined &&
+            (typeof category !== "string" || !category.trim())
+        ) {
+            return res.status(400).json({ message: "Business category must not be empty." });
+        }
+
         // Pehle current user's business dhoondo.
         // Sirf wahi business milega jiska owner is userId ke barabar hai.
-        let business = await Business.findOne({ owner: userId });
+        let business = await Business.findOne({ ownerId: userId });
 
         // Agar business nahi hai, toh naya banane ke liye naam zaroori hai.
         if (!business && !businessName?.trim()) {
@@ -232,11 +249,16 @@ export const updateBusinessProfile = async (req, res) => {
         // User ka pehla business create karo, owner current user hoga.
         if (!business) {
             business = new Business({
-                owner: userId,
+                ownerId: userId,
                 businessName: businessName.trim(),
+                category: category?.trim() || "Other",
             });
         } else if (businessName !== undefined) {
             business.businessName = businessName.trim();
+        }
+
+        if (category !== undefined) {
+            business.category = category.trim();
         }
 
         if (businessDescription !== undefined) {

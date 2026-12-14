@@ -1,42 +1,44 @@
 import express from 'express';
 import cors from 'cors';
-import { configDotenv } from 'dotenv';
+import 'dotenv/config';
 import http from 'http';
-import {connectDB} from './config/db.js';
+import { connectDB } from './config/db.js';
+import authRoutes from './routes/authRoutes.js';
 
-configDotenv();
+const PORT = Number(process.env.PORT) || 5000;
+const app = express();
 
-const PORT = process.env.PORT || 5000; // env not written now
-const app = express()
-    
-
-//middlewaress...
 app.use(cors());
 app.use(express.json());
 
-
-//databese connection...
-
-connectDB();
-
-//routes...
-
 app.get('/', (req, res) => {
-        res.send('Hellow express conection is working!')
-})
+    res.send('Hello! Express connection is working.');
+});
 
+app.use('/api/auth' , authRoutes);
 
-const server = http.createServer(app);  
+app.use((req, res) => {
+    res.status(404).json({ message: 'Route not found.' });
+});
+
+const server = http.createServer(app);
 
 server.on('error', (error) => {
-    if( error.code === 'EADDRINUSE' ) {
+    if (error.code === 'EADDRINUSE') {
         console.error(`Port ${PORT} is already in use. Please use a different port.`);
         process.exit(1);
     }
-
     throw error;
-})
+});
 
-server.listen(PORT, () => {
-    console.log(`Example app listening on http://localhost:${PORT}`)
-})
+const startServer = async () => {
+    await connectDB();
+    server.listen(PORT, () => {
+        console.log(`Server listening on http://localhost:${PORT}`);
+    });
+};
+
+startServer().catch((error) => {
+    console.error('Failed to start server:', error.message);
+    process.exit(1);
+});

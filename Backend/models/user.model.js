@@ -22,6 +22,60 @@ const userSchema = new mongoose.Schema(
             select: false,
         },
 
+        slug: {
+            type: String,
+            trim: true,
+            lowercase: true,
+            unique: true,
+            sparse: true,
+        },
+
+        businessName: {
+            type: String,
+            trim: true,
+            default: "",
+        },
+
+        businessDescription: {
+            type: String,
+            trim: true,
+            default: "",
+        },
+
+        brandTheme: {
+            type: String,
+            trim: true,
+            default: "default",
+        },
+
+        brandAccent: {
+            type: String,
+            trim: true,
+            default: "#000000",
+        },
+
+        timezone: {
+            type: String,
+            trim: true,
+            default: "Asia/Kolkata",
+        },
+
+        googleCalendarConnected: {
+            type: Boolean,
+            default: false,
+        },
+
+        googleCalendarId: {
+            type: String,
+            trim: true,
+            default: "",
+        },
+
+        payoutDetails: {
+            type: mongoose.Schema.Types.Mixed,
+            default: {},
+        },
+
         role: {
             type: String,
             enum: ["customer", "business_owner", "admin"],
@@ -54,8 +108,6 @@ const userSchema = new mongoose.Schema(
         timestamps: true,
     },
 );
-
-userSchema.index({ email: 1 }, { unique: true });
 
 const User = mongoose.models.User || mongoose.model("User", userSchema);
 

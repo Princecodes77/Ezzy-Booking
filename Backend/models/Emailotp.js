@@ -30,7 +30,7 @@ const emailOtpSchema = new mongoose.Schema(
             required: true,
         },
 
-        consumeAt: {
+        consumedAt: {
             type: Date,
             default: null,
         }, 

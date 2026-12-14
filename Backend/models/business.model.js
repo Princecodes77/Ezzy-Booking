@@ -92,9 +92,6 @@ const businessSchema = new mongoose.Schema(
     },
 );
 
-businessSchema.index({ slug: 1 }, { unique: true });
-businessSchema.index({ ownerId: 1 });
-
 const Business =
     mongoose.models.Business || mongoose.model("Business", businessSchema);
 

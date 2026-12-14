@@ -1,0 +1,194 @@
+{
+  ".vscode/settings.json": {
+    "mtime": 1796674678.0738015,
+    "seen": 1797268700.5563958,
+    "ast_hash": "7415c57a97e4b5b7281f2d4b0e58a7e7",
+    "semantic_hash": "7415c57a97e4b5b7281f2d4b0e58a7e7"
+  },
+  "Backend/config/db.js": {
+    "mtime": 1797241787.6249542,
+    "seen": 1797268700.5564022,
+    "ast_hash": "b0bb125055b9ff408dd90ac9bc63a191",
+    "semantic_hash": "b0bb125055b9ff408dd90ac9bc63a191"
+  },
+  "Backend/controllers/auth.controller.js": {
+    "mtime": 1797253827.7253141,
+    "seen": 1797268700.5564048,
+    "ast_hash": "23361023e85878910982e5613b1f507f",
+    "semantic_hash": "23361023e85878910982e5613b1f507f"
+  },
+  "Backend/controllers/service.controller.js": {
+    "mtime": 1797254942.7579072,
+    "seen": 1797268700.556406,
+    "ast_hash": "028e6d7eac2f61e580196b8f09d5249a",
+    "semantic_hash": "028e6d7eac2f61e580196b8f09d5249a"
+  },
+  "Backend/middleware/auth.js": {
+    "mtime": 1797241787.7284696,
+    "seen": 1797268700.5564067,
+    "ast_hash": "3c5eb5b1bd35b8af5ef7ea1c7ebf91f9",
+    "semantic_hash": "3c5eb5b1bd35b8af5ef7ea1c7ebf91f9"
+  },
+  "Backend/models/Emailotp.js": {
+    "mtime": 1797245632.5886767,
+    "seen": 1797268700.5564075,
+    "ast_hash": "7d9bc001fde5c3d692aab7dd085cbacf",
+    "semantic_hash": "7d9bc001fde5c3d692aab7dd085cbacf"
+  },
+  "Backend/models/availability.model.js": {
+    "mtime": 1793750172.5462956,
+    "seen": 1797268700.5564086,
+    "ast_hash": "a269ccfe663174a1b231fc1e3d2efa68",
+    "semantic_hash": "a269ccfe663174a1b231fc1e3d2efa68"
+  },
+  "Backend/models/booking.model.js": {
+    "mtime": 1797241788.121109,
+    "seen": 1797268700.5564094,
+    "ast_hash": "ed18c8b49eeaaaff848b96c2a344a4f0",
+    "semantic_hash": "ed18c8b49eeaaaff848b96c2a344a4f0"
+  },
+  "Backend/models/business.model.js": {
+    "mtime": 1797244113.0111709,
+    "seen": 1797268700.5564103,
+    "ast_hash": "328ea4b9781901b7e3db41c36bc8d5d9",
+    "semantic_hash": "328ea4b9781901b7e3db41c36bc8d5d9"
+  },
+  "Backend/models/payment.model.js": {
+    "mtime": 1793750139.04498,
+    "seen": 1797268700.556411,
+    "ast_hash": "146edb95486e523608fe57ecb797a0d3",
+    "semantic_hash": "146edb95486e523608fe57ecb797a0d3"
+  },
+  "Backend/models/reveiw.model.js": {
+    "mtime": 1793750071.5721984,
+    "seen": 1797268700.5564137,
+    "ast_hash": "726e8e8ac070534a32270914837290f8",
+    "semantic_hash": "726e8e8ac070534a32270914837290f8"
+  },
+  "Backend/models/services.model.js": {
+    "mtime": 1797254374.1679733,
+    "seen": 1797268700.5564146,
+    "ast_hash": "af389a05178e5d12470b1d9dd46058e9",
+    "semantic_hash": "af389a05178e5d12470b1d9dd46058e9"
+  },
+  "Backend/models/subsrciption.model.js": {
+    "mtime": 1793750088.0444763,
+    "seen": 1797268700.5564156,
+    "ast_hash": "00ffa1e8fb34997193fe0140a9addcd3",
+    "semantic_hash": "00ffa1e8fb34997193fe0140a9addcd3"
+  },
+  "Backend/models/user.model.js": {
+    "mtime": 1797244112.9768476,
+    "seen": 1797268700.5564165,
+    "ast_hash": "9c17d4943424114bb1d09b2a063d7a2c",
+    "semantic_hash": "9c17d4943424114bb1d09b2a063d7a2c"
+  },
+  "Backend/package.json": {
+    "mtime": 1797242287.7369118,
+    "seen": 1797268700.5564172,
+    "ast_hash": "ca04ed18af721bc0d33e068547eb238f",
+    "semantic_hash": "ca04ed18af721bc0d33e068547eb238f"
+  },
+  "Backend/routes/authRoutes.js": {
+    "mtime": 1797241787.6795447,
+    "seen": 1797268700.5564184,
+    "ast_hash": "e050707c70d1ee9ef35c2babb90e30a1",
+    "semantic_hash": "e050707c70d1ee9ef35c2babb90e30a1"
+  },
+  "Backend/server.js": {
+    "mtime": 1797242362.0586617,
+    "seen": 1797268700.5564191,
+    "ast_hash": "650e6fea70b8a3b9f29f3e79d57c7711",
+    "semantic_hash": "650e6fea70b8a3b9f29f3e79d57c7711"
+  },
+  "Backend/utils/bookingnotification.util.js": {
+    "mtime": 1797242362.0323558,
+    "seen": 1797268700.5564198,
+    "ast_hash": "3e7929b01d9b839c16a05bd1ecdadb34",
+    "semantic_hash": "3e7929b01d9b839c16a05bd1ecdadb34"
+  },
+  "Backend/utils/emailOtp.js": {
+    "mtime": 1797245455.5728934,
+    "seen": 1797268700.5564206,
+    "ast_hash": "be57dae430318b8a2b312f76a0fa8f5c",
+    "semantic_hash": "be57dae430318b8a2b312f76a0fa8f5c"
+  },
+  "Backend/utils/slug.util.js": {
+    "mtime": 1793751453.6210558,
+    "seen": 1797268700.5564213,
+    "ast_hash": "88f8d400b23162bbde955975e7d8d896",
+    "semantic_hash": "88f8d400b23162bbde955975e7d8d896"
+  },
+  "Frontend/eslint.config.js": {
+    "mtime": 1793298269.3976617,
+    "seen": 1797268700.5564222,
+    "ast_hash": "ea5fa9590bc5a8caf28851562aaa0b09",
+    "semantic_hash": "ea5fa9590bc5a8caf28851562aaa0b09"
+  },
+  "Frontend/package.json": {
+    "mtime": 1793301135.6040359,
+    "seen": 1797268700.556423,
+    "ast_hash": "3860d3b415791675df467d5ecf3fef35",
+    "semantic_hash": "3860d3b415791675df467d5ecf3fef35"
+  },
+  "Frontend/src/App.css": {
+    "mtime": 1793298269.3557923,
+    "seen": 1797268700.5564241,
+    "ast_hash": "3061aee6b63300763d91be8ff5432a42",
+    "semantic_hash": "3061aee6b63300763d91be8ff5432a42"
+  },
+  "Frontend/src/App.jsx": {
+    "mtime": 1793363539.8996992,
+    "seen": 1797268700.5564246,
+    "ast_hash": "9ffdc05223ff1513a0fb84956cde6a42",
+    "semantic_hash": "9ffdc05223ff1513a0fb84956cde6a42"
+  },
+  "Frontend/src/index.css": {
+    "mtime": 1793298417.3505652,
+    "seen": 1797268700.5564258,
+    "ast_hash": "8838ac251462a5da2cd1dc0a136ee953",
+    "semantic_hash": "8838ac251462a5da2cd1dc0a136ee953"
+  },
+  "Frontend/src/main.jsx": {
+    "mtime": 1793301014.0046363,
+    "seen": 1797268700.5564265,
+    "ast_hash": "2fb406963f5b8edb5ebaaa9d17af5d66",
+    "semantic_hash": "2fb406963f5b8edb5ebaaa9d17af5d66"
+  },
+  "Frontend/vite.config.js": {
+    "mtime": 1793298387.0816839,
+    "seen": 1797268700.5564275,
+    "ast_hash": "6bbaef892f49246b8048b064fc0799fa",
+    "semantic_hash": "6bbaef892f49246b8048b064fc0799fa"
+  },
+  "package.json": {
+    "mtime": 1793294066.5565908,
+    "seen": 1797268700.5564282,
+    "ast_hash": "0f1bf6549fe755a55dc0e8805d4ce5c0",
+    "semantic_hash": "0f1bf6549fe755a55dc0e8805d4ce5c0"
+  },
+  "Frontend/README.md": {
+    "mtime": 1793298269.4974785,
+    "seen": 1797268700.5564291,
+    "ast_hash": "a310fedf2f880561dc04aecc83f92be4",
+    "semantic_hash": "a310fedf2f880561dc04aecc83f92be4"
+  },
+  "Frontend/index.html": {
+    "mtime": 1793298269.3853526,
+    "seen": 1797268700.5564299,
+    "ast_hash": "e7e50aac1ea09c74cdec2636312fb621",
+    "semantic_hash": "e7e50aac1ea09c74cdec2636312fb621"
+  },
+  "Frontend/public/vite.svg": {
+    "mtime": 1793298269.5364788,
+    "seen": 1797268700.5564306,
+    "ast_hash": "8e3a10e157f75ada21ab742c022d5430",
+    "semantic_hash": "8e3a10e157f75ada21ab742c022d5430"
+  },
+  "Frontend/src/assets/react.svg": {
+    "mtime": 1793298269.5204902,
+    "seen": 1797268700.5564313,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
+  }
+}

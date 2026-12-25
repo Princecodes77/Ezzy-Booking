@@ -1,7 +1,5 @@
 import User from "../models/user.model.js";
-import Business from "../models/business.model.js";
 import { requestEmailOtp, verifyEmailOtp } from "../utils/emailOtp.js";
-import slugify from "../utils/slug.util.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 
@@ -203,112 +201,6 @@ export const getUserProfile = async (req, res) => {
         res.status(500).json({ message: "Internal server error." });
     }
 }
-
-export const updateBusinessProfile = async (req, res) => {
-    try {
-        // Ye ID auth middleware se aani chahiye, request body se nahi.
-        const userId = req.userId || req.user?.id;
-
-        if (!userId) {
-            return res.status(401).json({ message: "Please log in" });
-        }
-
-        const {
-            businessName,
-            businessDescription,
-            category,
-            timezone,
-            businessAddress,
-        } = req.body;
-
-        if (
-            businessName !== undefined &&
-            (typeof businessName !== "string" || !businessName.trim())
-        ) {
-            return res.status(400).json({ message: "Business name must not be empty." });
-        }
-
-        if (
-            category !== undefined &&
-            (typeof category !== "string" || !category.trim())
-        ) {
-            return res.status(400).json({ message: "Business category must not be empty." });
-        }
-
-        // Pehle current user's business dhoondo.
-        // Sirf wahi business milega jiska owner is userId ke barabar hai.
-        let business = await Business.findOne({ ownerId: userId });
-
-        // Agar business nahi hai, toh naya banane ke liye naam zaroori hai.
-        if (!business && !businessName?.trim()) {
-            return res.status(404).json({
-                message: "Business nahi mila. Naya business banane ke liye businessName bhejo.",
-            });
-        }
-
-        // User ka pehla business create karo, owner current user hoga.
-        if (!business) {
-            business = new Business({
-                ownerId: userId,
-                businessName: businessName.trim(),
-                category: category?.trim() || "Other",
-            });
-        } else if (businessName !== undefined) {
-            business.businessName = businessName.trim();
-        }
-
-        if (category !== undefined) {
-            business.category = category.trim();
-        }
-
-        if (businessDescription !== undefined) {
-            business.businessDescription = businessDescription;
-        }
-
-        if (timezone !== undefined) {
-            business.timezone = timezone;
-        }
-
-        if (businessAddress !== undefined) {
-            business.businessAddress = businessAddress;
-        }
-
-        // Naam badla ho ya slug abhi tak na ho, tab slug dobara banao.
-        if (business.isNew || business.isModified("businessName") || !business.slug) {
-            const baseSlug =
-                slugify(business.businessName, { lower: true, strict: true }) ||
-                "business";
-
-            let finalSlug = baseSlug;
-            let counter = 1;
-
-            // Same slug wala doosra business ho toh suffix jodo.
-            while (
-                await Business.findOne({
-                    slug: finalSlug,
-                    _id: { $ne: business._id },
-                })
-            ) {
-                finalSlug = `${baseSlug}-${counter}`;
-                counter += 1;
-            }
-
-            business.slug = finalSlug;
-        }
-
-        await business.save();
-
-        return res.json({
-            message: "Business profile updated successfully",
-            business,
-        });
-    } catch (error) {
-        return res.status(500).json({
-            message: "Server error",
-            error: error.message,
-        });
-    }
-};
 
 
 

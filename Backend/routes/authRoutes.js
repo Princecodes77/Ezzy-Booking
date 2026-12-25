@@ -5,7 +5,6 @@ import {
     registerUser,
     requestRegistrationOtp,
     verifyRegistrationOtp,
-    updateBusinessProfile,
 } from "../controllers/auth.controller.js";
 
 import auth from "../middleware/auth.js";
@@ -18,7 +17,5 @@ router.post("/register/verify-otp", verifyRegistrationOtp);
 
 router.post("/login", loginUser);
 router.get("/me", auth, getUserProfile);
-
-router.put("/profile", auth, updateBusinessProfile);
 
 export default router;

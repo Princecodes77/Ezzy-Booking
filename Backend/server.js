@@ -4,6 +4,8 @@ import 'dotenv/config';
 import http from 'http';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import businessRoutes from './routes/businessRoutes.js';
+import serviceRoutes from './routes/serviceRoutes.js';
 
 const PORT = Number(process.env.PORT) || 5000;
 const app = express();
@@ -16,6 +18,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth' , authRoutes);
+app.use('/api/businesses', businessRoutes);
+app.use('/api/services', serviceRoutes);
 
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found.' });

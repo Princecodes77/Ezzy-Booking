@@ -1,1 +1,13 @@
-{"0": "Backend Package Configuration", "1": "Frontend Tooling & ESLint", "2": "Mongoose Data Models", "3": "Authentication & OTP Flow", "4": "Booking Email Notifications", "5": "Frontend App & Dependencies", "6": "Server & Database Bootstrap", "7": "Vite React Template Docs", "8": "Tailwind CSS Configuration", "9": "NPM Build Scripts", "10": "Frontend HTML Entrypoint", "11": "Vite Logo Asset", "12": "React Logo Asset"}
+{
+  "0": "Backend Package Configuration",
+  "2": "Mongoose Data Models",
+  "3": "Authentication & OTP Flow",
+  "4": "Booking Email Notifications",
+  "5": "Frontend App & Dependencies",
+  "7": "Vite React Template Docs",
+  "8": "Tailwind CSS Configuration",
+  "9": "NPM Build Scripts",
+  "10": "Frontend HTML Entrypoint",
+  "11": "Vite Logo Asset",
+  "12": "React Logo Asset"
+}

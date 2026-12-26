@@ -4,6 +4,7 @@ import 'dotenv/config';
 import http from 'http';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import availabilityRoutes from './routes/availabilityRoutes.js';
 import businessRoutes from './routes/businessRoutes.js';
 import serviceRoutes from './routes/serviceRoutes.js';
 
@@ -18,6 +19,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth' , authRoutes);
+app.use('/api/availability', availabilityRoutes);
 app.use('/api/businesses', businessRoutes);
 app.use('/api/services', serviceRoutes);
 

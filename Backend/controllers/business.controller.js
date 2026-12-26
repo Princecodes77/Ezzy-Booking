@@ -94,13 +94,14 @@ export const createBusiness = async (req, res) => {
             return res.status(400).json({ message: "Business category is required." });
         }
 
-        const normalizedSlug = (
-            typeof slug === "string" && slug.trim()
-                ? slug.trim()
-                : businessName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")
-        )
-            .toLowerCase()
-            .replace(/^-+|-+$/g, "");
+        const normalizedSlug =
+            (
+                typeof slug === "string" && slug.trim()
+                    ? slug.trim()
+                    : businessName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")
+            )
+                .toLowerCase()
+                .replace(/^-+|-+$/g, "") || "business";
 
         const existingSlug = await Business.findOne({ slug: normalizedSlug });
         if (existingSlug) {

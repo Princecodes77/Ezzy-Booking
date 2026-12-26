@@ -88,7 +88,7 @@ const availabilitySchema = new mongoose.Schema(
             default: "Asia/Kolkata",
         },
 
-        weeklySchedule: {
+        weeklySchedule: {    
             type: [weeklyScheduleSchema],
             default: [],
         },
@@ -101,11 +101,6 @@ const availabilitySchema = new mongoose.Schema(
     {
         timestamps: true,
     }
-);
-
-availabilitySchema.index(
-    { businessId: 1 },
-    { unique: true }
 );
 
 const Availability =

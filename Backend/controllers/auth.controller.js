@@ -1,17 +1,19 @@
 import User from "../models/user.model.js";
 import { requestEmailOtp, verifyEmailOtp } from "../utils/emailOtp.js";
+import slugify from "../utils/slug.util.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 
 
 const createToken = (userId) => {
-    if (!process.env.JWT_SECRET_KEY) {
+    const secret = process.env.JWT_SECRET_KEY || process.env.JWT_SECRET;
+    if (!secret) {
         throw new Error("JWT_SECRET_KEY is not configured.");
     }
 
     return jwt.sign(
         { userId: userId },
-        process.env.JWT_SECRET_KEY,
+        secret,
         { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
     );
 }
@@ -36,7 +38,7 @@ const toUserResponse = (user) => ({
 export const registerUser = async (req, res) => {
 
     try {
-        const { name, email, password, businessName, timezone, emailOtp } = req.body;
+        const { name, email, password, businessName, timezone, emailOtp } = req.body || {};
         if (typeof name !== "string" || !name.trim() || typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
             return res.status(400).json({ message: "Name, email, and password are required." });
         }
@@ -100,7 +102,7 @@ export const registerUser = async (req, res) => {
 
 export const requestRegistrationOtp = async (req, res) => {
     try {
-        const { email } = req.body;
+        const { email } = req.body || {};
         if (typeof email !== "string" || !email.trim()) {
             return res.status(400).json({ message: "Email is required." });
         }
@@ -122,7 +124,7 @@ export const requestRegistrationOtp = async (req, res) => {
 
 export const verifyRegistrationOtp = async (req, res) => {
     try {
-        const { email, emailOtp } = req.body;
+        const { email, emailOtp } = req.body || {};
         if (typeof email !== "string" || !email.trim() || !emailOtp) {
             return res.status(400).json({ message: "Email and OTP are required." });
         }
@@ -154,7 +156,7 @@ export const verifyRegistrationOtp = async (req, res) => {
 
 export const loginUser = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
         if (!email || !password) {
             return res.status(400).json({ message: "Email and password are required." });
         }

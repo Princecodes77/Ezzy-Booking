@@ -12,9 +12,9 @@
     "semantic_hash": "b0bb125055b9ff408dd90ac9bc63a191"
   },
   "Backend/controllers/auth.controller.js": {
-    "mtime": 1798191028.4797623,
-    "seen": 1798191041.9070613,
-    "ast_hash": "738f3f1c2a0af67ac733f8df5c931952",
+    "mtime": 1798282565.6533394,
+    "seen": 1798282654.6036744,
+    "ast_hash": "6d42b1a4ffcc0f3ed1d8a80512c0d362",
     "semantic_hash": ""
   },
   "Backend/controllers/service.controller.js": {
@@ -36,10 +36,10 @@
     "semantic_hash": "7d9bc001fde5c3d692aab7dd085cbacf"
   },
   "Backend/models/availability.model.js": {
-    "mtime": 1793750172.5462956,
-    "seen": 1797268700.5564086,
-    "ast_hash": "a269ccfe663174a1b231fc1e3d2efa68",
-    "semantic_hash": "a269ccfe663174a1b231fc1e3d2efa68"
+    "mtime": 1798282565.8079786,
+    "seen": 1798282654.603688,
+    "ast_hash": "767d920a1bc6ff5d0200c9c454e1157f",
+    "semantic_hash": ""
   },
   "Backend/models/booking.model.js": {
     "mtime": 1797241788.121109,
@@ -96,16 +96,16 @@
     "semantic_hash": ""
   },
   "Backend/server.js": {
-    "mtime": 1798189401.5984082,
-    "seen": 1798189481.2337096,
-    "ast_hash": "73378eaf986700ddff9b179006bdc14e",
+    "mtime": 1798268359.5264535,
+    "seen": 1798268401.86629,
+    "ast_hash": "b7b6af5eb59cda71f94b974a2a22d601",
     "semantic_hash": ""
   },
   "Backend/utils/bookingnotification.util.js": {
-    "mtime": 1798190381.9507267,
-    "seen": 1798191041.9071045,
-    "ast_hash": "3e7929b01d9b839c16a05bd1ecdadb34",
-    "semantic_hash": "3e7929b01d9b839c16a05bd1ecdadb34"
+    "mtime": 1798282565.960545,
+    "seen": 1798282654.6037204,
+    "ast_hash": "e62dea5979757f8c59ba9233596401b5",
+    "semantic_hash": ""
   },
   "Backend/utils/emailOtp.js": {
     "mtime": 1797245455.5728934,
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "Backend/controllers/business.controller.js": {
-    "mtime": 1798191028.321151,
-    "seen": 1798191041.907065,
-    "ast_hash": "2475fa2918c543e5674c93144c4e7a43",
+    "mtime": 1798282566.126047,
+    "seen": 1798282654.6036792,
+    "ast_hash": "f1f57987a4a8e525d3ab037bc4863ced",
     "semantic_hash": ""
   },
   "Backend/routes/businessRoutes.js": {
@@ -234,15 +234,45 @@
     "semantic_hash": ""
   },
   "Backend/utils/overlap.js": {
-    "mtime": 1798202972.5689256,
-    "seen": 1798203006.444382,
-    "ast_hash": "e8a2c0865e312f57e1a28ecf3e51e3eb",
+    "mtime": 1798203168.7208588,
+    "seen": 1798213583.20845,
+    "ast_hash": "b27c62432bb75d49747b39189db4af5e",
     "semantic_hash": ""
   },
   "Backend/utils/time.util.js": {
-    "mtime": 1798202972.3365426,
-    "seen": 1798203006.4443958,
-    "ast_hash": "e298a54c58015bdda419c80c5d1f0e47",
+    "mtime": 1798203165.2817078,
+    "seen": 1798213583.2084618,
+    "ast_hash": "dc5088388cd6b1722cb93fdd63d9ca05",
+    "semantic_hash": ""
+  },
+  "Backend/utils/slotgenerator.js": {
+    "mtime": 1798214897.082249,
+    "seen": 1798268401.866341,
+    "ast_hash": "153fa6431c6552d1597af81ff3f0635d",
+    "semantic_hash": ""
+  },
+  "Backend/controllers/availability.controller.js": {
+    "mtime": 1798282578.3605218,
+    "seen": 1798282654.6036773,
+    "ast_hash": "1831db3635a08994054e59269b544ad0",
+    "semantic_hash": ""
+  },
+  "Backend/routes/availabilityRoutes.js": {
+    "mtime": 1798279643.154989,
+    "seen": 1798282654.6037116,
+    "ast_hash": "6991b04927f6a83b4f904aca47e3a6a7",
+    "semantic_hash": ""
+  },
+  "Backend/utils/calinderlink.js": {
+    "mtime": 1798282354.4641328,
+    "seen": 1798282654.6037226,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "Backend/utils/googleCalender.js": {
+    "mtime": 1798282348.1580236,
+    "seen": 1798282654.6037297,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   },
   "Backend/package-lock.json": {

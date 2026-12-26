@@ -1,7 +1,6 @@
 import https from 'https';
 
 const BREVO_TRANSACTIONAL_EMAIL_URL = process.env.BREVO_TRANSACTIONAL_EMAIL_URL || 'https://api.brevo.com/v3/smtp/email';
-const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
 
 
 
@@ -336,9 +335,10 @@ export const sendBookingNotification = async ({ business, service, booking, type
         };
     }
 
+    const providerEmail = business.contactEmail || business.email || '';
     const recipients = [
         { email: booking.customerEmail, type: 'customer' },
-        { email: business.email, type: 'provider' },
+        { email: providerEmail, type: 'provider' },
     ].filter((recipient, index, list) => (
         recipient.email && list.findIndex((candidate) => candidate.email === recipient.email) === index
     ));
@@ -357,7 +357,7 @@ export const sendBookingNotification = async ({ business, service, booking, type
             to: recipient.email,
             senderName: business.businessName || business.name || 'BookMe',
             replyTo: recipient.type === 'customer'
-            ? { email: business.email, name: business.businessName || business.name || 'Provider' }
+            ? { email: providerEmail, name: business.businessName || business.name || 'Provider' }
                 : { email: booking.customerEmail, name: booking.customerName || 'Customer' },
             ...message,
         });

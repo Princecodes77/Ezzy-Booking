@@ -1,17 +1,17 @@
 # Graph Report - Ezzy_booking  (2026-12-25)
 
 ## Corpus Check
-- 36 files · ~8,367 words
+- 39 files · ~8,953 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 199 nodes · 346 edges · 14 communities (12 shown, 2 thin omitted)
+- 211 nodes · 371 edges · 15 communities (13 shown, 2 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1fb24785`
+- Built from commit: `20bff35f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,35 +30,36 @@
 - Vite Logo Asset
 - React Logo Asset
 - businessRoutes.js
+- time.util.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `mongoose` - 14 edges
 2. `buildBookingMessage()` - 7 edges
 3. `sendWithBrevo()` - 7 edges
 4. `getAuthenticatedUserId()` - 7 edges
-5. `requestEmailOtp()` - 6 edges
-6. `express` - 6 edges
-7. `react-router-dom` - 6 edges
-8. `registerUser()` - 5 edges
-9. `getAuthenticatedUserId()` - 5 edges
-10. `updateBusiness()` - 5 edges
+5. `generateSlots()` - 6 edges
+6. `timeToMinutes()` - 6 edges
+7. `requestEmailOtp()` - 6 edges
+8. `express` - 6 edges
+9. `react-router-dom` - 6 edges
+10. `getAuthenticatedUserId()` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `registerUser()` --calls--> `verifyEmailOtp()`  [EXTRACTED]
-  Backend/controllers/auth.controller.js → Backend/utils/emailOtp.js
-- `requestRegistrationOtp()` --calls--> `requestEmailOtp()`  [EXTRACTED]
-  Backend/controllers/auth.controller.js → Backend/utils/emailOtp.js
-- `verifyRegistrationOtp()` --calls--> `verifyEmailOtp()`  [EXTRACTED]
-  Backend/controllers/auth.controller.js → Backend/utils/emailOtp.js
-- `updateBusiness()` --calls--> `slugify()`  [EXTRACTED]
-  Backend/controllers/business.controller.js → Backend/utils/slug.util.js
-- `requestEmailOtp()` --calls--> `sendOtpNotification()`  [EXTRACTED]
-  Backend/utils/emailOtp.js → Backend/utils/bookingnotification.util.js
+- `toMinutes()` --calls--> `timeToMinutes()`  [EXTRACTED]
+  Backend/utils/overlap.js → Backend/utils/time.util.js
+- `generateSlots()` --calls--> `timeOverlap()`  [EXTRACTED]
+  Backend/utils/slotgenerator.js → Backend/utils/overlap.js
+- `generateSlots()` --calls--> `getDayOfWeek()`  [EXTRACTED]
+  Backend/utils/slotgenerator.js → Backend/utils/time.util.js
+- `generateSlots()` --calls--> `minutesToTime()`  [EXTRACTED]
+  Backend/utils/slotgenerator.js → Backend/utils/time.util.js
+- `generateSlots()` --calls--> `timeToMinutes()`  [EXTRACTED]
+  Backend/utils/slotgenerator.js → Backend/utils/time.util.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 2 thin omitted)
+## Communities (15 total, 2 thin omitted)
 
 ### Community 0 - "Backend Package Configuration"
 Cohesion: 0.08
@@ -97,36 +98,40 @@ Cohesion: 0.47
 Nodes (5): dependencies, tailwindcss@^4.3.3, @tailwindcss/vite@^4.3.3, tailwindcss, @tailwindcss/vite
 
 ### Community 9 - "NPM Build Scripts"
-Cohesion: 0.35
-Nodes (12): createService(), deleteService(), findOwnedService(), getAuthenticatedUserId(), getPublicBusinessServices(), getServiceById(), isValidObjectId(), listServices() (+4 more)
+Cohesion: 0.44
+Nodes (11): createService(), deleteService(), findOwnedService(), getAuthenticatedUserId(), getPublicBusinessServices(), getServiceById(), isValidObjectId(), listServices() (+3 more)
 
 ### Community 10 - "Frontend HTML Entrypoint"
 Cohesion: 1.00
 Nodes (3): Frontend HTML Entry (index.html), Main JSX Entry Script (/src/main.jsx), DOM Root Container (#root)
 
 ### Community 13 - "businessRoutes.js"
-Cohesion: 0.47
-Nodes (7): createBusiness(), getAuthenticatedUserId(), getBusinessById(), getMyBusinesses(), isValidObjectId(), updateBusiness(), slugify()
+Cohesion: 0.36
+Nodes (8): createBusiness(), getAuthenticatedUserId(), getBusinessById(), getMyBusinesses(), isValidObjectId(), updateBusiness(), auth(), slugify()
+
+### Community 14 - "time.util.js"
+Cohesion: 0.38
+Nodes (9): timeOverlap(), toMinutes(), DAY_NAMES, formatDateString(), generateSlots(), getDayOfWeek(), isValidTimeRange(), minutesToTime() (+1 more)
 
 ## Knowledge Gaps
 - **5 isolated node(s):** `Vite Logo SVG`, `React Logo SVG`, `Babel`, `SWC`, `typescript-eslint`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 46 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 47 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `mongoose` connect `Mongoose Data Models` to `Backend Package Configuration`, `NPM Build Scripts`, `businessRoutes.js`, `server.js`?**
-  _High betweenness centrality (0.160) - this node is a cross-community bridge._
+  _High betweenness centrality (0.143) - this node is a cross-community bridge._
 - **What connects `Vite Logo SVG`, `React Logo SVG`, `Babel` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Backend Package Configuration` be split into smaller, more focused modules?**
   _Cohesion score 0.08275862068965517 - nodes in this community are weakly interconnected._
 - **Why does `bcryptjs` connect `Backend Package Configuration` to `Authentication & OTP Flow`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `devDependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.0907258064516129 - nodes in this community are weakly interconnected._
 - **Why does `express` connect `Backend Package Configuration` to `NPM Build Scripts`, `Authentication & OTP Flow`, `businessRoutes.js`, `server.js`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `Mongoose Data Models` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._

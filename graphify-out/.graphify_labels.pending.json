@@ -1,7 +1,10 @@
 {
   "1": "devDependencies",
+  "2": "mongoose",
   "6": "server.js",
   "13": "businessRoutes.js",
-  "14": "time.util.js",
-  "15": "scripts"
+  "14": "googleCalender.js",
+  "15": "calinderlink.js",
+  "16": "slotgenerator.js",
+  "17": "availability.controller.js"
 }
